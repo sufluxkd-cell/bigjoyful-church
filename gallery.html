@@ -1,0 +1,27 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>갤러리 | 큰기쁨교회</title>
+<meta name="description" content="큰기쁨교회의 예배와 행사 사진입니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="갤러리 | 큰기쁨교회"><meta property="og:description" content="큰기쁨교회의 예배와 행사 사진입니다."><meta property="og:url" content="https://sufluxkd-cell.github.io/bigjoyful-church/gallery.html"><meta property="og:image" content="https://sufluxkd-cell.github.io/bigjoyful-church/dawn.jpg">
+<link rel="icon" href="mark.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="in"><a class="name" href="index.html"><img src="mark.jpg" alt="">큰기쁨교회</a><nav aria-label="메뉴"><a href="about.html"><i>교회</i>소개</a><a href="worship.html">예배<i>시간</i></a><a href="sermon.html">말씀<i>영상</i></a><a href="news.html"><i>교회</i>소식</a><a href="gallery.html" aria-current="page">갤러리</a><a href="visit.html">오시는 길</a></nav></div></header>
+<main>
+<section class="head"><img class="bg" src="dawn.jpg" alt=""><div class="in"><h1>갤러리</h1><p>함께 예배하고 기뻐한 날들입니다</p></div></section>
+
+<section class="band"><div class="in"><ul class="shots">
+{%- assign shots = site.static_files | where_exp: "f", "f.path contains '/photos/'" | sort: "path" | reverse -%}
+{%- for f in shots -%}{%- assign e = f.extname | downcase -%}{%- if e == ".jpg" or e == ".jpeg" or e == ".png" or e == ".webp" -%}
+{%- assign day = f.basename | split: " " | first -%}{%- assign p = day | split: "." -%}
+<li><a href="photos/{{ f.name | url_encode | replace: "+", "%20" }}"><img src="photos/{{ f.name | url_encode | replace: "+", "%20" }}" alt="" loading="lazy">
+{%- if p.size == 3 %}<b>{{ f.basename | remove_first: day | strip | escape }}</b><small>{{ p[0] }}년 {{ p[1] | plus: 0 }}월 {{ p[2] | plus: 0 }}일</small>{% else %}<b>{{ f.basename | escape }}</b>{% endif %}</a></li>
+{% endif -%}{%- endfor -%}
+</ul></div></section>
+<dialog class="show" id="show" aria-label="사진 크게 보기"><div class="bar"><p></p><button id="close">닫기</button></div><img alt=""><div class="bar"><button id="prev">이전 사진</button><button id="nextp">다음 사진</button></div></dialog>
+</main>
+<footer><div class="in"><img src="mark.jpg" alt="대한예수교장로회 백석 마크"><p>대한예수교장로회(백석) 큰기쁨교회<br>The Presbyterian Great Joy Church<br>충남 계룡시 두마면 팥거리로 162-7, 전화 <a href="tel:0425510191">(042) 551-0191</a></p></div></footer>
+<script src="main.js"></script></body></html>
