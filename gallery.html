@@ -18,7 +18,7 @@
 {%- for f in shots -%}{%- assign e = f.extname | downcase -%}{%- if e == ".jpg" or e == ".jpeg" or e == ".png" or e == ".webp" -%}
 {%- assign day = f.basename | split: " " | first -%}{%- assign p = day | split: "." -%}
 <li><a href="photos/{{ f.name | url_encode | replace: "+", "%20" }}"><img src="photos/{{ f.name | url_encode | replace: "+", "%20" }}" alt="" loading="lazy">
-{%- if p.size == 3 %}<b>{{ f.basename | remove_first: day | strip | escape }}</b><small>{{ p[0] }}년 {{ p[1] | plus: 0 }}월 {{ p[2] | plus: 0 }}일</small>{% else %}<b>{{ f.basename | escape }}</b>{% endif %}</a></li>
+{%- if p.size == 3 %}<b>{{ f.basename | replace: "2025.01.07 창립예배", "2025.01.07 담임목사 취임감사예배" | remove_first: day | strip | escape }}</b><small>{{ p[0] }}년 {{ p[1] | plus: 0 }}월 {{ p[2] | plus: 0 }}일</small>{% else %}<b>{{ f.basename | escape }}</b>{% endif %}</a></li>
 {% endif -%}{%- endfor -%}
 </ul></div></section>
 <dialog class="show" id="show" aria-label="사진 크게 보기"><div class="bar"><p></p><button id="close">닫기</button></div><img alt=""><div class="bar"><button id="prev">이전 사진</button><button id="nextp">다음 사진</button></div></dialog>
